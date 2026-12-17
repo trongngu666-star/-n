@@ -5,7 +5,7 @@ const SNACKS = [
     category: "savory",
     categoryLabel: "Món mặn",
     emoji: "🥗",
-    image: "images.jpg"
+    image: "images/images.jpg",
     price: 25000,
     desc: "Khô bò, trứng cút, xoài bào, rau răm và muối tôm chua cay."
   },
@@ -212,6 +212,13 @@ function addToCart(id, delta = 1) {
   renderAll();
 }
 
+function renderSnackMedia(item) {
+  if (item.image) {
+    return `<img class="snack-img" src="${item.image}" alt="${item.name}" loading="lazy" data-fallback-emoji="${item.emoji}" />`;
+  }
+  return `<div class="snack-emoji-box" aria-hidden="true">${item.emoji}</div>`;
+}
+
 function renderCatalog() {
   const items = getFilteredSnacks();
   if (items.length === 0) {
@@ -225,8 +232,8 @@ function renderCatalog() {
       return `
         <article class="snack-card ${qty > 0 ? "selected" : ""}" data-id="${item.id}">
           <div>
-            <div class="snack-top">
-              <span class="snack-emoji" aria-hidden="true">${item.emoji}</span>
+            <div class="snack-media">
+              ${renderSnackMedia(item)}
               <span class="snack-tag">${item.categoryLabel}</span>
             </div>
             <h3 class="snack-name">${item.name}</h3>
@@ -268,9 +275,16 @@ function renderCart() {
     .map(
       (item) => `
       <div class="cart-item">
-        <div class="cart-item-info">
-          <strong>${item.emoji} ${item.name}</strong>
-          <span>${formatPrice(item.price)} × ${item.qty}</span>
+        <div class="cart-item-lead">
+          ${
+            item.image
+              ? `<img class="cart-thumb" src="${item.image}" alt="" data-fallback-emoji="${item.emoji}" />`
+              : `<span class="cart-emoji" aria-hidden="true">${item.emoji}</span>`
+          }
+          <div class="cart-item-info">
+            <strong>${item.name}</strong>
+            <span>${formatPrice(item.price)} × ${item.qty}</span>
+          </div>
         </div>
         <div class="qty-controls">
           <button class="qty-btn" data-qty-id="${item.id}" data-delta="-1" type="button" aria-label="Giảm ${item.name}">-</button>
@@ -344,6 +358,19 @@ function showRandomResult(html) {
   randomResultEl.innerHTML = html;
   randomResultEl.classList.remove("hidden");
 }
+
+function handleImageFallback(event, boxClass) {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.fallbackEmoji) return;
+  const fallback = document.createElement("div");
+  fallback.className = boxClass;
+  fallback.setAttribute("aria-hidden", "true");
+  fallback.textContent = img.dataset.fallbackEmoji;
+  img.replaceWith(fallback);
+}
+
+snackGrid.addEventListener("error", (event) => handleImageFallback(event, "snack-emoji-box"), true);
+cartItemsEl.addEventListener("error", (event) => handleImageFallback(event, "cart-emoji"), true);
 
 snackGrid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-add]");
