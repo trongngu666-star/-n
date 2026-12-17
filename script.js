@@ -5,6 +5,7 @@ const SNACKS = [
     category: "savory",
     categoryLabel: "Món mặn",
     emoji: "🥗",
+    image: "images.jpg"
     price: 25000,
     desc: "Khô bò, trứng cút, xoài bào, rau răm và muối tôm chua cay."
   },
