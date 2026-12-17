@@ -193,25 +193,41 @@ body {
   transform: scale(1.02);
 }
 
-.snack-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
+.snack-media {
+  position: relative;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin-bottom: 10px;
 }
 
-.snack-emoji {
-  font-size: 1.9rem;
-  line-height: 1;
+.snack-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.snack-tag {
+.snack-emoji-box {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+}
+
+.snack-media .snack-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
-  background: var(--surface-alt);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--primary-hover);
+  box-shadow: 0 2px 8px rgba(42, 30, 23, 0.1);
 }
 
 .snack-name {
@@ -338,6 +354,33 @@ body {
   border-radius: 12px;
   background: var(--bg);
   border: 1px solid var(--border);
+}
+
+.cart-item-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cart-thumb,
+.cart-emoji {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.cart-thumb {
+  object-fit: cover;
+  display: block;
+}
+
+.cart-emoji {
+  display: grid;
+  place-items: center;
+  background: var(--surface-alt);
+  font-size: 1.2rem;
 }
 
 .cart-item-info strong {
