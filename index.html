@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hôm Nay Ăn Vặt Gì? — Chọn Món Ăn Vặt Phổ Biến</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="badge">Menu Hot Trend</span>
+        <h1>Hôm Nay Ăn Vặt Gì?</h1>
+        <p>Chọn nhanh các món ăn vặt phổ biến hoặc để hệ thống quay ngẫu nhiên giúp bạn chốt đơn.</p>
+      </div>
+
+      <div class="random-box">
+        <div class="random-controls">
+          <button id="spinOneBtn" class="btn btn-primary" type="button">
+            🎲 Chọn ngẫu nhiên 1 món
+          </button>
+          <button id="spinComboBtn" class="btn btn-secondary" type="button">
+            🥤 Combo 1 ăn + 1 uống
+          </button>
+        </div>
+        <div id="randomResult" class="random-result hidden" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="catalog" aria-label="Danh sách món ăn vặt">
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Lọc theo nhóm món">
+            <button class="filter-btn active" data-category="all" type="button">Tất cả</button>
+            <button class="filter-btn" data-category="savory" type="button">Món mặn</button>
+            <button class="filter-btn" data-category="sweet" type="button">Món ngọt</button>
+            <button class="filter-btn" data-category="drink" type="button">Đồ uống</button>
+          </div>
+          <label class="search-wrap">
+            <span class="sr-only">Tìm món ăn vặt</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Tìm món (vd: bánh tráng, trà sữa...)"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div id="snackGrid" class="snack-grid"></div>
+      </section>
+
+      <aside class="cart" aria-label="Danh sách món đã chọn">
+        <div class="cart-header">
+          <h2>Món đã chọn (<span id="selectedCount">0</span>)</h2>
+          <button id="clearCartBtn" class="btn-link" type="button">Xóa hết</button>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+          <p class="empty-state">Chưa có món nào. Hãy chọn món bên trái hoặc bấm nút quay ngẫu nhiên.</p>
+        </div>
+
+        <div class="cart-footer">
+          <div class="total-row">
+            <span>Tạm tính</span>
+            <strong id="totalPrice">0đ</strong>
+          </div>
+          <button id="copyOrderBtn" class="btn btn-primary btn-full" type="button" disabled>
+            📋 Sao chép danh sách đặt món
+          </button>
+          <p id="copyFeedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
